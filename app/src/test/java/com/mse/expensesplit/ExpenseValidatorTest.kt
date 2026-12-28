@@ -60,4 +60,17 @@ class ExpenseValidatorTest {
 
         assertNotNull(errors.payer)
     }
+
+    @Test
+    fun validate_negativeAmount_returnsAmountError() {
+        val errors = ExpenseValidator.validate(
+            title = "Taxi",
+            amountText = "-100",
+            payerId = sara.id,
+            participantIds = listOf(sara.id),
+            members = members
+        )
+
+        assertNotNull(errors.amount)
+    }
 }
