@@ -15,6 +15,7 @@ object ExpenseValidator {
         participantIds: List<String>,
         members: List<Member>
     ): ExpenseErrors = ExpenseErrors(
+        title = if (title.isBlank()) "Enter a title." else null,
         amount = if (amountText.toLongOrNull() == 0L) "The amount must be more than zero." else null,
         participants = if (participantIds.none { id -> members.any { it.id == id } }) {
             "Choose at least one participant."
